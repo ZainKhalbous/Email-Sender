@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Email</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@100;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+</head>
+<body>
+
+    <div class="desktop">
+      <div class="overlap-wrapper">
+        <div class="overlap">
+          <div class="overlap-group">
+            <div class="ellipse"></div>
+            <div class="div"></div>
+            <div class="ellipse-2"></div>
+            <div class="ellipse-3"></div>
+          </div>
+          <div class="overlap-2">
+            <div class="ellipse-4"></div>
+            <div class="ellipse-5"></div>
+          </div>
+          <div class="ellipse-6"></div>
+        </div>
+      </div>
+    </div>
+
+    <h1>Send Email to Patron</h1>
+    <div id="content">
+        
+
+        <input type="text" placeholder="Paste Line From Excel" id="line" style="width: 400px;">
+        <button id="sendBtn">Send</button>
+
+        
+
+    </div>
+
+    <div id="message"></div>
+
+
+
+    <script>
+        document.getElementById("sendBtn").addEventListener("click", function () {
+            const lineValue = document.getElementById("line").value.trim();
+            const messageDiv = document.getElementById("message");
+
+            fetch("/send_email", {
+                method: "POST",
+                body: new URLSearchParams({ line: lineValue }),
+                headers: { "Content-Type": "application/x-www-form-urlencoded" }
+            })
+            .then(res => res.json())
+            .then(data => {
+                messageDiv.style.display = "block";
+                if (data.status === "success") {
+                    messageDiv.className = "success";
+                    messageDiv.textContent = "✅ Email sent successfully!";
+                } else {
+                    messageDiv.className = "error";
+                    messageDiv.textContent = "❌ " + data.message;
+                }
+            })
+            .catch(err => {
+                messageDiv.style.display = "block";
+                messageDiv.className = "error";
+                messageDiv.textContent = "❌ An error occurred: " + err;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+
+
+body { font-family: Arial, sans-serif; margin: 20px; }
+#message {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    display: none;
+    
+}
+.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+input{
+    height: 2em;
+    width:20em ;
+    border-radius:1em ;
+    border: #ffffff;
+}
+
+button{
+    border-radius:1em ;
+    height: 2.5em;
+    width: 5em;
+    border: none;
+    color: whitesmoke;
+    background-color:rgb(189, 27, 97) ;
+}
+
+button:hover{
+    background-color:hsl(334, 75%, 50%);
+}
+
+
+#content {
+    display: flex;
+    justify-content: center; /* center horizontally */
+    align-items: center;     /* center vertically */
+    margin: auto;
+    gap: 15px;               /* space between input and button */
+    
+}
+
+.press-start-2p-regular {
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 200;
+  font-style: normal;
+  font-size: 70px;
+}
+
+h1{
+    margin-top: 8em ;
+    text-align: center;
+    font-family: "Press Start 2P", system-ui;
+    color: #ffffff;
+}
+
+.desktop {
+    position: fixed;       /* Stays in place while scrolling */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;           /* Push it behind the form */
+    overflow: hidden;      /* Prevent scrollbars from ellipses */
+}
+
+.desktop {
+  background-color: #fdf8e5;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  width: 100vw;
+}
+
+.desktop .overlap-wrapper {
+  background-color: #fdf8e5;
+  overflow: hidden;
+  width: 3066px;
+  height: 2018px;
+}
+
+.desktop .overlap {
+  position: relative;
+  width: 3877px;
+  height: 3160px;
+  top: -645px;
+  left: -248px;
+}
+
+.desktop .overlap-group {
+  position: absolute;
+  width: 2490px;
+  height: 3160px;
+  top: 0;
+  left: 1387px;
+}
+
+.desktop .ellipse {
+  position: absolute;
+  width: 1562px;
+  height: 1439px;
+  top: 934px;
+  left: 599px;
+  background-color: #fa4292;
+  border-radius: 781px/719.5px;
+  filter: blur(100px);
+}
+
+.desktop .div {
+  position: absolute;
+  width: 781px;
+  height: 853px;
+  top: 482px;
+  left: 0;
+  background-color: #f7549b;
+  border-radius: 390.5px/426.5px;
+  filter: blur(200px);
+}
+
+.desktop .ellipse-2 {
+  position: absolute;
+  width: 1257px;
+  height: 1608px;
+  top: 0;
+  left: 1152px;
+  background-color: #bd1b61;
+  border-radius: 628.5px/804px;
+  filter: blur(200px);
+}
+
+.desktop .ellipse-3 {
+  position: absolute;
+  width: 1556px;
+  height: 1113px;
+  top: 2047px;
+  left: 934px;
+  background-color: #d44985;
+  border-radius: 778px/556.5px;
+  filter: blur(200px);
+}
+
+.desktop .overlap-2 {
+  position: absolute;
+  width: 1387px;
+  height: 2610px;
+  top: 411px;
+  left: 0;
+}
+
+.desktop .ellipse-4 {
+  position: absolute;
+  width: 1387px;
+  height: 1438px;
+  top: 0;
+  left: 0;
+  background-color: #ee72a7;
+  border-radius: 693.5px/719px;
+  filter: blur(250px);
+}
+
+.desktop .ellipse-5 {
+  position: absolute;
+  width: 859px;
+  height: 1498px;
+  top: 1112px;
+  left: 170px;
+  background-color: #c41f66;
+  border-radius: 429.5px/749px;
+  filter: blur(250px);
+}
+
+.desktop .ellipse-6 {
+  position: absolute;
+  width: 827px;
+  height: 762px;
+  top: 2373px;
+  left: 1065px;
+  background-color: #ffa1ca;
+  border-radius: 413.5px/381px;
+  filter: blur(150px);
+}
+
+
